@@ -1,39 +1,41 @@
+
 #include <stdio.h>
 int main()
 {
-    int size , min , temp;
-    printf("ENTER SIZE OF ARRAY - ") ; scanf( "%d" , &size ) ;
+    int size, min, temp;
+    printf("ENTER SIZE OF ARRAY - ");
+    scanf("%d", &size);
 
-    int numsarray[size] ;
+    int numsarray[size];
 
-    printf("ENTER ELEMTENTS OF ARRAY - ") ; 
-    for ( int i = 0 ; i < size ; i++ )
+    printf("ENTER ELEMENTS OF ARRAY - ");
+    for (int i = 0; i < size; i++)
     {
-        scanf( "%d" , &numsarray[i] ) ;
+        scanf("%d", &numsarray[i]);
     }
 
-    for ( int i = 0 ; i < size ; i++ )
+    for (int i = 0; i < size-1; i++)
     {
-        min = i ;
+        min = i;
 
-        for ( int j = i+1 ; j < size ; j++ )
+        for (int j = i+1; j < size; j++)
         {
-            if ( numsarray[i] > numsarray[j] )
+            if (numsarray[min] > numsarray[j])
             {
-                min = j ;
+                min = j;
             }
-
-            temp = numsarray[j] ;
-            numsarray[j]  = numsarray[i] ;
-            numsarray[i] = temp ;
         }
+
+        temp = numsarray[min];
+        numsarray[min] = numsarray[i];
+        numsarray[i] = temp;
     }
 
-    printf("ELEMENTS AFTER SORTING - ") ; 
-    for ( int i = 0 ; i < size ; i++ )
+    printf("ELEMENTS AFTER SORTING - ");
+    for (int i = 0; i < size; i++)
     {
-        printf( "%d\t" , numsarray[i] ) ;
+        printf("%d\t", numsarray[i]);
     }
 
-    return 0 ;
+    return 0;
 }
