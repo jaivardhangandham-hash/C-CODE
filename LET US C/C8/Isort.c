@@ -13,28 +13,30 @@ int main()
         scanf("%d", &nums[i]);
     }
 
-    for (int i = 1; i < size; i++)
-    {
-        int key = nums[i];
-
-        for (int j = i - 1; j >= 0; j--)
-        {
-            if (nums[j] > key)
-            {
-                nums[j + 1] = nums[j];
-                nums[j] = key;
-            }
-            else
-            {
-                break;
-            }
-        }
-    }
-
-    printf("ELEMENTS ARE SORTED - \t");
+    printf("ELEMENTS BEFORE SORTING - ") ;
     for (int i = 0; i < size; i++)
     {
-        printf("%d\t", nums[i]);
+        printf("%d ", nums[i]);
     }
-    return 0;
+    printf("\n") ;
+
+    for ( int i = 1 ; i < size ; i++ )
+    {
+        
+        int key = nums[i] ;
+        int j ;
+        for ( j = i-1 ; ( (j>=0) && (nums[j] > key) ) ; j-- )
+        {
+            nums[j+1] = nums[j] ;
+        }   
+        nums[j+1] = key ;
+    }
+
+    printf("ELEMENTS AFTER SORTING  - ") ;
+    for (int i = 0; i < size; i++)
+    {
+        printf("%d ", nums[i]);
+    }
+
+    return 0 ;
 }
